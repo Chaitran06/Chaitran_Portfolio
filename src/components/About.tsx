@@ -1,39 +1,33 @@
-import { Brain, FlaskConical, Search } from "lucide-react";
 import { profile } from "../data/profile";
+import SystemFigure from "./SystemFigure";
 import Reveal from "./Reveal";
 import Section from "./Section";
 
-const ICONS = [Brain, Search, FlaskConical];
-
 export default function About() {
   return (
-    <Section id="about" index="01. about" title="A bit about me">
-      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-        <div className="space-y-4 text-[17px] leading-relaxed text-zinc-400">
+    <Section id="about" index="02 / About" title="Research-minded, production-aware.">
+      <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <Reveal className="mx-auto w-full max-w-[280px] md:col-span-3 md:max-w-none md:pr-4">
+          <SystemFigure />
+        </Reveal>
+        <div className="space-y-5 text-[17px] leading-[1.7] text-ink md:col-span-6">
           {profile.about.map((p, i) => (
-            <Reveal key={p} delay={i * 100}>
+            <Reveal key={p} delay={i * 80}>
               <p>{p}</p>
             </Reveal>
           ))}
         </div>
-        <div className="space-y-3">
-          {profile.focusAreas.map((f, i) => {
-            const Icon = ICONS[i];
-            return (
-              <Reveal key={f.title} delay={i * 120}>
-                <div className="card flex gap-4 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-zinc-700">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ice-400/10 text-ice-400">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white">{f.title}</h3>
-                    <p className="mt-1 text-sm text-zinc-400">{f.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        <ol className="border-t border-ink md:col-span-3">
+          {profile.focusAreas.map((f, i) => (
+            <Reveal key={f.title} delay={i * 80}>
+              <li className="border-b border-rule py-5">
+                <p className="label">{String.fromCharCode(65 + i)} /</p>
+                <h3 className="mt-2 text-[15px] font-semibold tracking-[-0.01em] text-ink">{f.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-stone">{f.text}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
       </div>
     </Section>
   );

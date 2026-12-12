@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { profile, type Project, type ProjectCategory } from "../data/profile";
 import { GithubIcon } from "./icons";
 import Reveal from "./Reveal";
@@ -27,27 +27,30 @@ export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) 
   return (
     <Section
       id="projects"
-      index="02. projects"
-      title="Things I've built"
-      subtitle="Each folder is a project. Open one to see what I built, the results and the stack."
+      index="03 / Selected work"
+      title="Work, filed by project."
+      subtitle="Each folder is one project. Open it for the problem, what I built, the results and the source."
     >
-      <div className="mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+      <div className="mb-6 flex flex-wrap gap-x-7 gap-y-2 border-b border-rule" role="tablist" aria-label="Filter projects">
         {FILTERS.map((f) => (
           <button
             key={f}
             role="tab"
             aria-selected={filter === f}
             onClick={() => setFilter(f)}
-            className={`rounded-full px-3.5 py-1.5 text-sm transition ${
-              filter === f ? "bg-white text-zinc-950" : "border border-zinc-800 text-zinc-400 hover:text-white"
+            className={`-mb-px min-h-[44px] border-b-2 text-[13px] font-semibold transition-colors duration-200 ${
+              filter === f ? "border-ink text-ink" : "border-transparent text-stone hover:text-ink"
             }`}
           >
             {f}
+            <span className="ml-1.5 font-mono text-[11px] font-normal text-stone">
+              {f === "All" ? profile.projects.length : profile.projects.filter((p) => p.category === f).length}
+            </span>
           </button>
         ))}
       </div>
 
-      <div className="card px-4 py-8 sm:px-8 sm:py-10">
+      <div className="border border-rule bg-sage/50 px-4 py-8 sm:px-8 sm:py-10">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
           {visible.map((p, i) => (
             <Reveal key={`${filter}-${p.id}`} delay={i * 70} variant="zoom">
@@ -55,7 +58,7 @@ export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) 
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center font-mono text-xs text-zinc-600">
+        <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-stone">
           {visible.length} {visible.length === 1 ? "item" : "items"} · click a folder to open it
         </p>
       </div>
@@ -92,12 +95,12 @@ function FolderIcon({
       className="group flex w-full flex-col items-center gap-2 rounded-xl p-2 focus:outline-none"
       aria-label={`Open ${p.folderName} project`}
     >
-      <FolderSvg className="h-20 w-24 drop-shadow-[0_8px_16px_rgb(var(--i-500)/0.25)] transition duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_14px_24px_rgb(var(--i-500)/0.4)] group-focus-visible:-translate-y-1.5" />
+      <FolderSvg className="h-20 w-24 drop-shadow-[0_6px_10px_rgba(32,35,31,0.16)] transition duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_12px_16px_rgba(32,35,31,0.22)] group-focus-visible:-translate-y-1.5" />
       <span
         className={`max-w-[9rem] rounded-md px-1.5 py-0.5 text-center text-[13px] font-medium leading-snug transition ${
           active
             ? "bg-accent text-on-accent"
-            : "text-zinc-200 group-hover:bg-zinc-800/80 group-focus-visible:bg-accent group-focus-visible:text-on-accent"
+            : "text-ink group-hover:bg-rule/60 group-focus-visible:bg-accent group-focus-visible:text-on-accent"
         }`}
       >
         {p.folderName}
@@ -106,7 +109,7 @@ function FolderIcon({
   );
 }
 
-/** macOS-style folder (back panel with tab, paper, front panel), tinted by the theme like macOS accent colours. */
+/** macOS-style folder (back panel with tab, paper, front panel). Colours come from --f-* in index.css. */
 function FolderSvg({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 120 96" className={className} aria-hidden="true">
@@ -186,12 +189,12 @@ function FinderWindow({
       />
       <div
         style={motion}
-        className={`relative flex w-full flex-col overflow-hidden rounded-xl border border-zinc-700/70 bg-zinc-900/95 shadow-2xl shadow-black/60 transition-[max-width,max-height] duration-300 ${
+        className={`relative flex w-full flex-col overflow-hidden rounded-[10px] border border-zinc-700/70 bg-zinc-900 shadow-2xl shadow-black/40 transition-[max-width,max-height] duration-300 ${
           maximized ? "max-h-[96vh] max-w-6xl" : "max-h-[88vh] max-w-3xl"
         } ${closing ? "finder-close" : "finder-open"}`}
       >
         {/* Title bar */}
-        <div className="flex items-center gap-3 border-b border-zinc-800 bg-zinc-800/60 px-4 py-2.5">
+        <div className="flex items-center gap-3 border-b border-zinc-800 bg-[#ecebe4] px-4 py-2.5">
           <div className="group/lights flex gap-2">
             <button
               ref={closeRef}
@@ -261,33 +264,39 @@ function FinderWindow({
 function ProjectDetails({ project: p, onAskAI }: { project: Project; onAskAI: (q: string) => void }) {
   return (
     <article>
-      <p className="font-mono text-xs text-ice-400">
-        {p.category} · <span className="text-zinc-500">{p.context}</span>
+      <p className="label">
+        {p.category} · <span className="text-stone">{p.context}</span>
       </p>
-      <h3 className="mt-2 text-2xl font-bold leading-tight text-white">{p.title}</h3>
-      <p className="mt-3 leading-relaxed text-zinc-400">{p.summary}</p>
+      <h3 className="mt-3 font-display text-[2rem] leading-[1.05] tracking-[-0.01em] text-ink sm:text-[2.4rem]">{p.title}</h3>
+      <p className="meta mt-6">Overview</p>
+      <p className="mt-2 leading-relaxed text-stone">{p.summary}</p>
 
       {p.metrics.length > 0 && (
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {p.metrics.map((m) => (
-            <div key={m.label} className="flex flex-col-reverse rounded-lg border border-zinc-800 bg-zinc-950/60 p-3">
-              <span className="mt-1 text-[11px] leading-tight text-zinc-500">{m.label}</span>
-              <span className="font-mono text-lg font-bold text-white">{m.value}</span>
-            </div>
-          ))}
-        </div>
+        <>
+          <p className="meta mt-6">Results</p>
+          <dl className="mt-2 grid grid-cols-2 border-t border-ink sm:grid-cols-3">
+            {p.metrics.map((m) => (
+              <div key={m.label} className="flex flex-col-reverse border-b border-rule py-3 pr-3">
+                <dt className="mt-1 text-[12px] leading-tight text-stone">{m.label}</dt>
+                <dd className="font-mono text-lg font-medium text-ink">{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
       )}
 
-      <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+      <p className="meta mt-6">What I built</p>
+      <ul className="mt-2 space-y-2.5 text-sm leading-relaxed text-ink">
         {p.highlights.map((h) => (
           <li key={h} className="flex gap-3">
-            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ice-400" />
+            <span className="mt-[0.6rem] h-px w-3 shrink-0 bg-terra" />
             {h}
           </li>
         ))}
       </ul>
 
-      <div className="mt-6 flex flex-wrap gap-1.5">
+      <p className="meta mt-6">Stack</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
         {p.tags.map((t) => (
           <span key={t} className="chip">
             {t}
@@ -298,11 +307,11 @@ function ProjectDetails({ project: p, onAskAI }: { project: Project; onAskAI: (q
       <div className="mt-7 flex flex-wrap gap-3">
         {p.links.map((l) => (
           <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="btn-ghost !py-2">
-            <GithubIcon /> View on {l.label} <ArrowUpRight className="h-3.5 w-3.5" />
+            <GithubIcon /> Source on {l.label} <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         ))}
         <button onClick={() => onAskAI(`Tell me more about the ${p.title} project.`)} className="btn-primary !py-2">
-          <Sparkles className="h-4 w-4" /> Ask AI about this
+          Ask Proxy about this
         </button>
       </div>
     </article>

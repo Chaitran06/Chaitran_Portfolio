@@ -1,31 +1,45 @@
-import { Mail } from "lucide-react";
 import { profile } from "../data/profile";
-import { GithubIcon, LinkedinIcon } from "./icons";
 
+/** Matte forest-green contact block and a minimal footer line. */
 export default function Footer() {
   return (
-    <footer className="relative mt-10 border-t border-zinc-800/80">
-      <div className="mx-auto max-w-6xl px-5 py-16 text-center sm:px-8">
-        <p className="font-mono text-sm section-index text-ice-400">
-          <span className="text-zinc-600">// </span>06. contact
-        </p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Let's build something.</h2>
-        <p className="mx-auto mt-3 max-w-lg text-zinc-400">I'm open to {profile.openTo}. The fastest way to reach me is email.</p>
-        <a href={`mailto:${profile.email}`} className="btn-primary mt-8">
-          <Mail className="h-4 w-4" /> {profile.email}
-        </a>
-        <div className="mt-6 flex justify-center gap-2">
-          <a href={profile.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label="GitHub">
-            <GithubIcon />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="icon-btn" aria-label="LinkedIn">
-            <LinkedinIcon />
-          </a>
+    <>
+      <section id="contact" className="mx-auto max-w-page px-5 pb-6 pt-10 sm:px-10 lg:px-14">
+        <div className="bg-forest px-6 py-12 text-paper sm:px-12 sm:py-16 lg:px-16">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-sage">07 / Contact</p>
+          <h2 className="mt-6 max-w-3xl text-[clamp(2.8rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.02em]">
+            Good work starts with a conversation.
+          </h2>
+          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-sage">
+            I'm open to {profile.openTo}. Email is the fastest way to reach me.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex min-h-[44px] items-center bg-paper px-5 py-2.5 text-[13px] font-semibold text-ink transition-colors duration-200 hover:bg-sage"
+            >
+              {profile.email}
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-[13px] font-semibold underline decoration-sage/50 underline-offset-[5px] hover:decoration-paper">
+              LinkedIn ↗
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className="text-[13px] font-semibold underline decoration-sage/50 underline-offset-[5px] hover:decoration-paper">
+              GitHub ↗
+            </a>
+            <a href={profile.resumeUrl} target="_blank" rel="noreferrer" className="text-[13px] font-semibold underline decoration-sage/50 underline-offset-[5px] hover:decoration-paper">
+              Résumé ↗
+            </a>
+          </div>
         </div>
-      </div>
-      <div className="border-t border-zinc-800/80 py-6 text-center font-mono text-xs text-zinc-600">
-        © {new Date().getFullYear()} {profile.fullName}
-      </div>
-    </footer>
+      </section>
+      <footer className="mx-auto flex max-w-page flex-wrap justify-between gap-3 px-5 pb-8 pt-4 text-[12px] text-stone sm:px-10 lg:px-14">
+        <span>
+          © {new Date().getFullYear()} {profile.fullName}
+        </span>
+        <a href="#top" className="link">
+          Back to top ↑
+        </a>
+      </footer>
+    </>
   );
 }

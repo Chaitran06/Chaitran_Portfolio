@@ -2,7 +2,7 @@
 
 Personal portfolio with two AI features for recruiters:
 
-- **Chaitran AI**: a chat assistant that answers questions about my background, grounded only in my profile.
+- **Proxy**: an AI chat assistant that answers questions about my background, grounded only in my profile.
 - **JD Match**: paste a job description and get a weighted fit score (skills 40%, experience 25%, projects 20%, education 15%), matched and missing skills, strengths, gaps and suggested interview questions.
 
 **Stack:** React 18 + TypeScript + Vite + Tailwind CSS. The AI runs in Vercel serverless functions (`/api`) that call Groq (`openai/gpt-oss-120b`, falling back to `openai/gpt-oss-20b` when rate-limited). The API key stays on the server.

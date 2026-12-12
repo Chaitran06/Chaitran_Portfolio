@@ -29,23 +29,21 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/vanagarouthu-sreechaitran-b0152525a/",
   resumeUrl: "/V_Sree_Chaitran_Resume.pdf",
   openTo: "AI/ML, Machine Learning, Data Science, GenAI and Software Development (SDE) roles (internships and full-time)",
+  intro:
+    "M.Tech student in Mathematics and Computing at NIT Delhi. I build deep-learning forecasting models and LLM systems: RAG pipelines, LangGraph agents and MCP tools, evaluated against honest baselines.",
   about: [
     "I'm an M.Tech student in Mathematics and Computing at NIT Delhi, with a B.Tech in Computer Science (IoT) from VIT Vellore. My core interest is AI/ML.",
     "My research applies vision transformers to climate science: Swin-Transformer U-Nets that forecast Arctic sea ice 1-6 months ahead, evaluated with leakage-free cross-validation, ablations and significance testing.",
-    "On the applied side, I build LLM systems: hybrid-search RAG pipelines, LangGraph and multi-agent workflows, a coding agent, MCP tools, and a vector database written from scratch in C++. I also build the FastAPI and React services around them.",
+    "On the applied side, I build LLM systems: RAG pipelines, LangGraph and multi-agent workflows, a coding agent, MCP tools, and a vector database written from scratch in C++. I also build the FastAPI services around them.",
   ],
   focusAreas: [
     {
-      title: "Scientific deep learning",
-      text: "Spatiotemporal forecasting with Swin Transformers, U-Nets, LSTMs and CNNs on reanalysis and satellite data.",
+      title: "Climate & sea-ice forecasting",
+      text: "Deep learning for Arctic and Antarctic sea ice: Swin-Transformer U-Nets, LSTMs and CNNs that forecast ice months ahead from satellite and reanalysis data.",
     },
     {
-      title: "LLM & RAG systems",
-      text: "Hybrid retrieval (dense + BM25), vector databases, LangGraph and multi-agent workflows, MCP tools, and RAG evaluation on golden datasets.",
-    },
-    {
-      title: "Rigorous evaluation",
-      text: "Leakage-free validation, baselines of matched capacity, bootstrap resampling and FDR-corrected significance tests.",
+      title: "AI agents & LLM systems",
+      text: "RAG pipelines, LangGraph and multi-agent workflows, coding agents and MCP tools, evaluated on golden datasets.",
     },
   ],
   education: [
@@ -61,7 +59,6 @@ export const profile = {
       degree: "B.Tech, Computer Science and Engineering with IoT",
       period: "Sep 2020 – May 2024",
       grade: "CGPA 7.86/10",
-      notes: "Final-year project: real-time cricket shot and umpire gesture detection with deep learning.",
     },
   ],
   coursework: [
@@ -95,14 +92,6 @@ export const profile = {
       ],
     },
     {
-      role: "Deputy General Secretary",
-      org: "Upvision (Technical Club), NIT Delhi",
-      period: "Aug 2025 – May 2026",
-      points: [
-        "Bridged the campus–industry gap by organizing 5+ hands-on workshops, mock technical interviews and alumni tech talks on DSA, System Design and GenAI, upskilling 300+ students.",
-      ],
-    },
-    {
       role: "Core Committee Member",
       org: "Nature Lovers Club, VIT Vellore",
       period: "Jan 2023 – Jan 2024",
@@ -132,29 +121,6 @@ export const profile = {
       ],
       tags: ["Python", "TensorFlow/Keras", "Swin-UNet", "xarray", "SciPy", "NSIDC", "PIOMAS", "Kaggle GPU"],
       links: [{ label: "GitHub", url: "https://github.com/Chaitran06/arctic-seaice-swinunet" }],
-      featured: true,
-    },
-    {
-      id: "vehicle-rag",
-      folderName: "Vehicle Spec RAG",
-      title: "Vehicle Spec Extraction RAG (F-150 Spec Finder)",
-      category: "GenAI",
-      context: "Applied GenAI system",
-      summary:
-        "A RAG pipeline that extracts torque values, fluid capacities, part numbers and tolerances from a 2014 Ford F-150 workshop manual, served through a web UI and an API.",
-      highlights: [
-        "Built hybrid retrieval: MiniLM embeddings in Qdrant plus BM25, merged with reciprocal rank fusion.",
-        "Used an LLM (Groq gpt-oss-120b, JSON mode) for structured extraction, with a grounding check against the source text.",
-        "Reached 98.6% row recall@6 on 104 queries and 81.0% extraction F1, against 70.4% for a rules-based baseline.",
-        "Deployed with FastAPI on Vercel and Hugging Face Spaces.",
-      ],
-      metrics: [
-        { value: "98.6%", label: "recall@6" },
-        { value: "81.0%", label: "extraction F1" },
-        { value: "+10.6", label: "F1 pts vs rules baseline" },
-      ],
-      tags: ["RAG", "Qdrant", "BM25", "Reciprocal rank fusion", "MiniLM", "PyMuPDF", "FastAPI", "Groq"],
-      links: [{ label: "GitHub", url: "https://github.com/Chaitran06/vehicle-spec-rag-predii" }],
       featured: true,
     },
     {
@@ -218,26 +184,6 @@ export const profile = {
       ],
       tags: ["LSTM", "CNN", "MediaPipe", "OpenCV", "TensorFlow/Keras", "Computer vision"],
       links: [{ label: "GitHub", url: "https://github.com/Chaitran06/realtime-cricket-shot-detection-deep-learning" }],
-    },
-    {
-      id: "opsdesk",
-      folderName: "OpsDesk",
-      title: "OpsDesk: Internal Operations Web App",
-      category: "Full-stack",
-      context: "Production-style web app",
-      summary:
-        "A production-style work-tracking app with per-team roles, approval workflows and safe concurrent editing.",
-      highlights: [
-        "Built the backend with FastAPI, SQLAlchemy 2 and PostgreSQL, and the frontend with React 18, TypeScript (Vite) and TanStack Query.",
-        "Added optimistic claiming, version-based concurrency control (409 on stale edits), Idempotency-Key handling and an append-only audit history.",
-        "Covered it with 48 backend tests (pytest against real PostgreSQL) and 5 frontend tests.",
-      ],
-      metrics: [
-        { value: "48", label: "backend tests" },
-        { value: "409", label: "stale-edit protection" },
-      ],
-      tags: ["FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript", "TanStack Query", "pytest"],
-      links: [{ label: "GitHub", url: "https://github.com/Chaitran06/Newtonite" }],
     },
     {
       id: "multi-agent",
@@ -341,20 +287,63 @@ export const profile = {
       authors: "Ashok Reddy Kurapati, V Sree Chaitran, Kakumanu LV Surya Anil, Vaibhav Uddavolu, Dr. B. Kalaavathi",
       url: "https://www.harvestjournal.org/archives-view-abstract.aspx?Id=237",
     },
+    {
+      id: "vehicle-rag",
+      folderName: "Vehicle Spec RAG",
+      title: "Vehicle Spec Extraction RAG (F-150 Spec Finder)",
+      category: "GenAI",
+      context: "Applied GenAI system",
+      summary:
+        "A RAG pipeline that extracts torque values, fluid capacities, part numbers and tolerances from a 2014 Ford F-150 workshop manual, served through a web UI and an API.",
+      highlights: [
+        "Built hybrid retrieval: MiniLM embeddings in Qdrant plus BM25, merged with reciprocal rank fusion.",
+        "Used an LLM (Groq gpt-oss-120b, JSON mode) for structured extraction, with a grounding check against the source text.",
+        "Reached 98.6% row recall@6 on 104 queries and 81.0% extraction F1, against 70.4% for a rules-based baseline.",
+        "Deployed with FastAPI on Vercel and Hugging Face Spaces.",
+      ],
+      metrics: [
+        { value: "98.6%", label: "recall@6" },
+        { value: "81.0%", label: "extraction F1" },
+        { value: "+10.6", label: "F1 pts vs rules baseline" },
+      ],
+      tags: ["RAG", "Qdrant", "BM25", "Reciprocal rank fusion", "MiniLM", "PyMuPDF", "FastAPI", "Groq"],
+      links: [{ label: "GitHub", url: "https://github.com/Chaitran06/vehicle-spec-rag-predii" }],
+      featured: true,
+    },
+    {
+      id: "opsdesk",
+      folderName: "OpsDesk",
+      title: "OpsDesk: Internal Operations Web App",
+      category: "Full-stack",
+      context: "Production-style web app",
+      summary:
+        "A production-style work-tracking app with per-team roles, approval workflows and safe concurrent editing.",
+      highlights: [
+        "Built the backend with FastAPI, SQLAlchemy 2 and PostgreSQL, and the frontend with React 18, TypeScript (Vite) and TanStack Query.",
+        "Added optimistic claiming, version-based concurrency control (409 on stale edits), Idempotency-Key handling and an append-only audit history.",
+        "Covered it with 48 backend tests (pytest against real PostgreSQL) and 5 frontend tests.",
+      ],
+      metrics: [
+        { value: "48", label: "backend tests" },
+        { value: "409", label: "stale-edit protection" },
+      ],
+      tags: ["FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript", "TanStack Query", "pytest"],
+      links: [{ label: "GitHub", url: "https://github.com/Chaitran06/Newtonite" }],
+    },
   ],
   skills: [
-    { group: "Languages & CS", items: ["Python", "C++", "SQL / MySQL", "TypeScript", "JavaScript", "MATLAB", "Data Structures & Algorithms", "OOP", "System Design"] },
+    { group: "Languages & CS", items: ["Python", "C++", "SQL / MySQL", "JavaScript", "MATLAB", "Data Structures & Algorithms", "OOP", "System Design"] },
     {
       group: "ML & Deep Learning",
       items: ["TensorFlow / Keras", "scikit-learn", "statsmodels", "Swin Transformer", "U-Net", "CNN", "LSTM / RNN", "YOLO", "Transfer learning", "Supervised learning (classification, regression)", "Time-series forecasting", "Computer vision", "NLP"],
     },
     {
       group: "LLMs & GenAI",
-      items: ["LangGraph", "LangChain", "Multi-agent systems", "MCP", "Agents & tool calling", "Prompt engineering", "RAG", "RAG evaluation", "Hybrid search (dense + BM25)", "Vector databases (Qdrant, HNSW)", "Embeddings", "Structured outputs", "Ollama", "Whisper", "Groq / OpenAI-style APIs"],
+      items: ["LangGraph", "LangChain", "Multi-agent systems", "MCP", "Agents & tool calling", "Prompt engineering", "RAG", "RAG evaluation", "Vector databases (Qdrant, HNSW)", "Embeddings", "Structured outputs", "Ollama", "Whisper", "Groq / OpenAI-style APIs"],
     },
     { group: "Data & Scientific", items: ["NumPy", "Pandas", "xarray", "SciPy", "NetCDF", "Matplotlib", "Seaborn", "ERA5 reanalysis", "Significance testing"] },
-    { group: "Backend & Web", items: ["FastAPI", "Flask", "REST APIs", "Pydantic", "SQLAlchemy", "PostgreSQL", "React", "TanStack Query"] },
-    { group: "Tools & Cloud", items: ["Git", "Google Cloud Platform", "Vercel", "Hugging Face Spaces", "Kaggle GPUs", "Jupyter", "Anaconda", "VS Code"] },
+    { group: "Backend & Web", items: ["FastAPI", "Flask", "REST APIs", "Pydantic"] },
+    { group: "Tools & Cloud", items: ["Git", "Google Cloud Platform", "Vercel", "Kaggle GPUs", "Jupyter", "Anaconda", "VS Code"] },
   ],
   achievements: [
     "Ranked 6,160 out of 1,43,265 candidates in TS EAMCET (May 2020).",

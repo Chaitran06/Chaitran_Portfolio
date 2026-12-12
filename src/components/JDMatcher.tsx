@@ -56,7 +56,7 @@ export default function JDMatcher() {
   return (
     <Section
       id="match"
-      index="03. for recruiters"
+      index="04 / For recruiters"
       title="Does Chaitran fit your role?"
       subtitle="Paste a job description. The AI compares it against my full profile and returns a weighted fit score, the matching and missing skills, and questions worth asking in an interview."
     >
@@ -94,7 +94,7 @@ export default function JDMatcher() {
             maxLength={12000}
             rows={9}
             placeholder="Paste the role title, responsibilities and requirements here…"
-            className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 font-mono text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-600 focus:border-ice-400/50 focus:outline-none focus:ring-2 focus:ring-ice-400/20"
+            className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 font-mono text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-600 focus:border-ink focus:outline-none"
           />
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs text-zinc-500">{jd.length.toLocaleString()} / 12,000 characters · nothing is stored</p>
@@ -106,7 +106,7 @@ export default function JDMatcher() {
           {error && (
             <p
               role="alert"
-              className="mt-3 flex items-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+              className="mt-3 flex items-center gap-2 border border-terra/40 bg-terra/5 px-3 py-2 text-sm text-terra"
             >
               <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
             </p>
@@ -134,14 +134,14 @@ function ScoreRing({ score }: { score: number }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="9"
-          strokeLinecap="round"
+          strokeLinecap="butt"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - score / 100)}
           className="text-ice-400 transition-[stroke-dashoffset] duration-1000"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-mono text-4xl font-bold text-white">{score}</span>
+        <span className="font-display text-5xl text-ink">{score}</span>
         <span className="text-xs text-zinc-500">/ 100</span>
       </div>
     </div>
@@ -149,10 +149,10 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 const VERDICT_STYLE: Record<MatchResult["verdict"], string> = {
-  "Strong match": "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-  "Good match": "border-ice-400/30 bg-ice-400/10 text-ice-300",
-  "Partial match": "border-amber-500/30 bg-amber-500/10 text-amber-300",
-  "Weak match": "border-zinc-600 bg-zinc-800/60 text-zinc-300",
+  "Strong match": "border-forest bg-forest text-paper",
+  "Good match": "border-forest text-forest",
+  "Partial match": "border-terra text-terra",
+  "Weak match": "border-stone text-stone",
 };
 
 function MatchReport({ result: r }: { result: MatchResult }) {
@@ -161,11 +161,11 @@ function MatchReport({ result: r }: { result: MatchResult }) {
       <div className="card grid gap-8 p-6 sm:p-8 md:grid-cols-[auto_1fr]">
         <div className="flex flex-col items-center gap-3">
           <ScoreRing score={r.overall} />
-          <span className={`rounded-full border px-3 py-1 text-sm font-medium ${VERDICT_STYLE[r.verdict]}`}>{r.verdict}</span>
+          <span className={`border px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${VERDICT_STYLE[r.verdict]}`}>{r.verdict}</span>
         </div>
         <div>
           <p className="font-mono text-xs text-zinc-500">Fit for</p>
-          <h3 className="text-xl font-semibold text-white">{r.roleTitle}</h3>
+          <h3 className="font-display text-[2rem] leading-tight text-ink">{r.roleTitle}</h3>
           <p className="mt-3 leading-relaxed text-zinc-400">{r.summary}</p>
           <div className="mt-6 space-y-4">
             {CRITERIA.map((c) => {
@@ -178,9 +178,9 @@ function MatchReport({ result: r }: { result: MatchResult }) {
                     </span>
                     <span className="font-mono font-semibold text-white">{s.score}</span>
                   </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-zinc-800">
+                  <div className="mt-1.5 h-1 overflow-hidden bg-zinc-800">
                     <div
-                      className="h-full rounded-full bg-ice-400 transition-all duration-700"
+                      className="h-full bg-forest transition-all duration-700"
                       style={{ width: `${s.score}%` }}
                     />
                   </div>
@@ -193,13 +193,13 @@ function MatchReport({ result: r }: { result: MatchResult }) {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        <ListCard title="Matching skills" icon={<CheckCircle2 className="h-4 w-4 text-emerald-400" />}>
+        <ListCard title="Matching skills" icon={<CheckCircle2 className="h-4 w-4 text-forest" />}>
           <div className="flex flex-wrap gap-1.5">
             {r.matchedSkills.length ? (
               r.matchedSkills.map((s) => (
                 <span
                   key={s}
-                  className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-200"
+                  className="border border-forest/40 bg-sage px-2 py-0.5 text-xs text-forest"
                 >
                   {s}
                 </span>
@@ -213,7 +213,7 @@ function MatchReport({ result: r }: { result: MatchResult }) {
           <div className="flex flex-wrap gap-1.5">
             {r.missingSkills.length ? (
               r.missingSkills.map((s) => (
-                <span key={s} className="rounded-md border border-zinc-700 bg-zinc-800/60 px-2 py-0.5 text-xs text-zinc-300">
+                <span key={s} className="border border-rule px-2 py-0.5 text-xs text-stone">
                   {s}
                 </span>
               ))
@@ -225,7 +225,7 @@ function MatchReport({ result: r }: { result: MatchResult }) {
         <ListCard title="Strengths for this role" icon={<CheckCircle2 className="h-4 w-4 text-ice-400" />}>
           <Bullets items={r.strengths} />
         </ListCard>
-        <ListCard title="Gaps & risks" icon={<AlertTriangle className="h-4 w-4 text-amber-400" />}>
+        <ListCard title="Gaps & risks" icon={<AlertTriangle className="h-4 w-4 text-terra" />}>
           <Bullets items={r.gaps} />
         </ListCard>
       </div>
@@ -240,13 +240,13 @@ function MatchReport({ result: r }: { result: MatchResult }) {
         </ListCard>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-ice-400/20 bg-ice-400/5 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-forest/30 bg-sage/60 p-5">
         <p className="text-sm text-zinc-300">Like what you see? Let's talk about the role.</p>
         <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Opportunity: ${r.roleTitle}`)}`} className="btn-primary">
           <Mail className="h-4 w-4" /> Contact Chaitran
         </a>
       </div>
-      <p className="text-xs text-zinc-600">
+      <p className="text-xs text-stone">
         AI-generated assessment, based only on the public profile on this site. Overall score = weighted sum of the four criteria.
         Please verify in an interview.
       </p>
@@ -271,7 +271,7 @@ function Bullets({ items }: { items: string[] }) {
     <ul className="space-y-2 text-sm leading-relaxed text-zinc-400">
       {items.map((s) => (
         <li key={s} className="flex gap-3">
-          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-zinc-500" />
+          <span className="mt-[0.6rem] h-px w-3 shrink-0 bg-terra" />
           {s}
         </li>
       ))}

@@ -1,7 +1,5 @@
-import { Download, Mail, MapPin, Target } from "lucide-react";
 import { profile } from "../data/profile";
 import ChatPanel from "./ChatPanel";
-import { GithubIcon, LinkedinIcon } from "./icons";
 
 export default function Hero({
   chatOpen,
@@ -15,45 +13,51 @@ export default function Hero({
   onSeedUsed: () => void;
 }) {
   return (
-    <section id="top" className="grid items-center gap-12 pb-12 pt-14 sm:pt-20 lg:grid-cols-[1fr_1.05fr] lg:pb-10 lg:pt-6">
-      <div>
-        <p className="reveal font-mono text-sm section-index text-ice-400">
-          <span className="text-zinc-600">// </span>hello, I'm
-        </p>
-        <h1 className="reveal mt-3 text-4xl font-extrabold tracking-tight text-white [animation-delay:80ms] sm:text-6xl">
-          {profile.name}
-        </h1>
-        <p className="reveal mt-4 bg-gradient-to-r from-ice-300 to-gold bg-clip-text text-xl font-semibold text-transparent [animation-delay:160ms] sm:text-2xl">
-          {profile.headline}
-        </p>
-        <p className="reveal mt-2 text-lg text-zinc-400 [animation-delay:200ms]">M.Tech Mathematics &amp; Computing, NIT Delhi</p>
-        <p className="reveal mt-4 flex items-center gap-1.5 text-sm text-zinc-500 [animation-delay:240ms]">
-          <MapPin className="h-4 w-4" /> {profile.location}
-        </p>
+    <section id="top" aria-label="Introduction">
+      <div className="grid gap-12 pb-12 pt-12 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-14 lg:pt-14">
+        <div className="flex flex-col justify-center lg:col-span-7">
+          <p className="reveal label">01 — Introduction</p>
+          <h1 className="reveal mt-7 text-[clamp(4rem,10vw,8.5rem)] leading-[0.86] tracking-[-0.035em] text-ink [animation-delay:60ms]">
+            V. Sree
+            <br />
+            <em className="text-forest">Chaitran.</em>
+          </h1>
+          <p className="reveal mt-8 max-w-[34rem] text-lg leading-relaxed text-stone [animation-delay:120ms]">{profile.intro}</p>
 
-        <div className="reveal mt-8 flex flex-wrap gap-3 [animation-delay:320ms]">
-          <a href="#match" className="btn-primary">
-            <Target className="h-4 w-4" /> Match your JD
-          </a>
-          <a href={profile.resumeUrl} download className="btn-ghost">
-            <Download className="h-4 w-4" /> Download resume
-          </a>
-        </div>
-        <div className="reveal mt-6 flex gap-2 [animation-delay:400ms]">
-          <a href={profile.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label="GitHub">
-            <GithubIcon />
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="icon-btn" aria-label="LinkedIn">
-            <LinkedinIcon />
-          </a>
-          <a href={`mailto:${profile.email}`} className="icon-btn" aria-label="Email">
-            <Mail className="h-4 w-4" />
-          </a>
-        </div>
-      </div>
+          <div className="reveal mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:180ms]">
+            <a href="#projects" className="btn-primary">
+              Explore selected work ↘
+            </a>
+            <a href="#match" className="link text-[13px] font-semibold">
+              Match your JD ↗
+            </a>
+            <a href={profile.resumeUrl} download className="link text-[13px] font-semibold">
+              Download résumé ↓
+            </a>
+          </div>
 
-      <div className="reveal [animation-delay:250ms]">
-        <ChatPanel open={chatOpen} onToggle={onToggleChat} seed={chatSeed} onSeedUsed={onSeedUsed} />
+          <ul className="reveal mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[12px] text-stone [animation-delay:240ms]">
+            <li>
+              <a href={profile.github} target="_blank" rel="noreferrer" className="link">
+                GitHub ↗
+              </a>
+            </li>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="link">
+                LinkedIn ↗
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${profile.email}`} className="link">
+                {profile.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <figure className="reveal flex flex-col lg:col-span-5 [animation-delay:150ms]">
+          <ChatPanel open={chatOpen} onToggle={onToggleChat} seed={chatSeed} onSeedUsed={onSeedUsed} />
+        </figure>
       </div>
     </section>
   );

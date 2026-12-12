@@ -13,7 +13,7 @@ const SUGGESTIONS = [
 
 const GREETING: Msg = {
   role: "assistant",
-  content: "Hi! I'm **Chaitran AI**. Ask me anything about his projects, research, skills or education.",
+  content: "Hi! I'm **Proxy**, Chaitran's AI assistant. Ask me anything about his projects, research, skills or education.",
 };
 
 export default function ChatPanel({
@@ -96,28 +96,28 @@ export default function ChatPanel({
   }
 
   return (
-    <div id="chat" className="card flex scroll-mt-24 flex-col overflow-hidden shadow-2xl shadow-ice-500/10">
+    <div id="chat" className="card flex scroll-mt-24 flex-col overflow-hidden">
       <button
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="chat-body"
-        className="flex w-full items-center justify-between gap-3 border-b border-zinc-800/80 px-4 py-3 text-left transition hover:bg-zinc-900/60"
+        className="flex w-full items-center justify-between gap-3 border-b border-rule px-4 py-3 text-left transition-colors duration-200 hover:bg-sage/40"
       >
         <span className="flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-ice-400/10 text-ice-400">
+          <span className="relative flex h-9 w-9 items-center justify-center bg-sage text-forest">
             <Bot className="h-5 w-5" />
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-zinc-950 bg-emerald-400" />
+            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#fbfaf6] bg-forest" />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-white">Chaitran AI</span>
+            <span className="block text-sm font-semibold text-white">Proxy</span>
             <span className="block text-xs text-zinc-500">
-              {open ? "Ask me anything about Chaitran" : "Click to chat with my AI assistant"}
+              {open ? "Ask me anything about Chaitran" : "Chaitran's AI assistant. Click to chat"}
             </span>
           </span>
         </span>
         <span className="flex items-center gap-1.5 text-xs text-zinc-500">
           {open ? "Hide" : "Open"}
-          <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+          <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         </span>
       </button>
 
@@ -127,7 +127,7 @@ export default function ChatPanel({
       >
         <div className="min-h-0 overflow-hidden">
           {/* On desktop the chat sizes itself to the window so the input is always visible without scrolling. */}
-          <div className="flex h-[440px] flex-col lg:h-[clamp(300px,calc(100dvh_-_11.5rem),540px)]">
+          <div className="flex h-[440px] flex-col lg:h-[clamp(300px,calc(100dvh_-_14rem),520px)]">
             <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
               {messages.map((m, i) =>
                 m.role === "user" ? (
@@ -160,7 +160,7 @@ export default function ChatPanel({
                     <button
                       key={s}
                       onClick={() => send(s)}
-                      className="block w-full rounded-lg border border-zinc-800 px-3 py-2 text-left text-sm text-zinc-300 transition hover:border-ice-400/40 hover:bg-zinc-900"
+                      className="block w-full rounded-lg border border-zinc-800 px-3 py-2 text-left text-sm text-zinc-300 transition hover:border-ink hover:bg-sage/40"
                     >
                       {s}
                     </button>
@@ -189,7 +189,7 @@ export default function ChatPanel({
                 rows={1}
                 maxLength={1500}
                 placeholder="Ask anything about Chaitran…"
-                className="max-h-32 flex-1 resize-none rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ice-400/50 focus:outline-none"
+                className="max-h-32 flex-1 resize-none rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ink focus:outline-none"
               />
               <button type="submit" disabled={busy || !input.trim()} className="btn-primary !h-10 !w-10 !p-0" aria-label="Send">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
