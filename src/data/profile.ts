@@ -121,13 +121,13 @@ export const profile = {
       highlights: [
         "Built an 18-channel spatiotemporal input (concentration, anomaly, climatology, thickness) on a 96×96 north-polar grid from NSIDC-0051 and PIOMAS data.",
         "Trained a 60-model ensemble (20 folds × 3 seeds) under a leakage-free, leave-one-year-out protocol, with bootstrap resampling and FDR-corrected significance tests.",
-        "Removing spring sea-ice thickness lowered September ACC at a 4-month lead by 58.9 points (p = 0.031, FDR 0.10).",
-        "Compared against CNN U-Nets at matched (15M) and larger (140M) parameter scales to separate the effect of capacity from that of architecture. The 140M U-Net did worse than the 15M one at 3 of 6 leads.",
+        "Showed that sea-ice thickness significantly improves skill: September ACC at a 4-month lead was 67.6 with thickness against 8.7 without it (p = 0.031, FDR-corrected).",
+        "Benchmarked CNN U-Nets at matched (15M) and 10× larger (140M) sizes to separate the effect of capacity from that of architecture. The larger model gave no consistent gain on the ~500-sample dataset.",
         "Out-of-sample correlation over 2020-2023 was 0.80-0.93 across leads.",
       ],
       metrics: [
         { value: "60", label: "model ensemble" },
-        { value: "p=0.031", label: "thickness effect" },
+        { value: "67.6 vs 8.7", label: "Sep ACC with vs without thickness" },
         { value: "0.80–0.93", label: "out-of-sample r" },
       ],
       tags: ["Python", "TensorFlow/Keras", "Swin-UNet", "xarray", "SciPy", "NSIDC", "PIOMAS", "Kaggle GPU"],
@@ -166,10 +166,10 @@ export const profile = {
       summary:
         "A stateful multi-agent workflow that takes a free-text food order, checks stock, then handles cooking, serving, retries and failures through one typed state.",
       highlights: [
-        "Built a LangGraph workflow with 9 nodes and conditional routing, sharing one typed state across the whole order lifecycle.",
-        "Used an LLM (Groq, GPT-OSS-120B) to extract the dish and quantity from free-text orders as structured JSON. A guardrail rejects requests that aren't food orders, and the LLM writes the replies to the customer.",
-        "Added inventory checks (fully / partly / not available) with separate retry limits for ordering (3), cooking (2) and serving (2). Cooking and serving fail at random 40% of the time to exercise the failure paths.",
-        "Wrote a scenario-based test harness that checks the exact path taken through the graph; all 3 end-to-end test cases passed.",
+        "Designed a stateful LangGraph workflow (9 nodes, typed shared state, conditional routing) that takes a free-text order, checks inventory (full / partial / unavailable), and handles cooking, serving, retries and failures.",
+        "Used an LLM (Groq, GPT-OSS-120B) only for language tasks: extracting the dish and quantity as JSON, an off-topic guardrail, and customer replies.",
+        "Kept inventory checks and retry limits (ordering 3, cooking 2, serving 2) deterministic in code rather than leaving them to the LLM.",
+        "Built a scenario test harness that scripts user input and injects simulated cook/serve failures, asserting the exact node path; all 3 end-to-end scenarios pass.",
       ],
       metrics: [
         { value: "9", label: "graph nodes" },
@@ -188,16 +188,16 @@ export const profile = {
       summary:
         "A vector database written from scratch in C++, combined with Ollama to provide fully local, document-based question answering.",
       highlights: [
-        "Implemented HNSW, KD-Tree and brute-force similarity search with cosine, Euclidean and Manhattan distance.",
-        "Integrated Ollama embeddings and a local LLM to build a document RAG pipeline for semantic search and Q&A.",
-        "Exposed REST APIs for vector CRUD, benchmarking, document insertion, retrieval and AI answers, plus a web UI for visualization.",
+        "Engineered three similarity-search backends (HNSW, KD-Tree and brute force) supporting cosine, Euclidean and Manhattan distance.",
+        "Integrated Ollama embeddings and a local LLM into a document RAG pipeline for semantic search and question answering, with no external API calls.",
+        "Exposed REST APIs for vector CRUD, document ingestion, retrieval, benchmarking and RAG answers, plus a web UI for interaction and visualization.",
       ],
       metrics: [
         { value: "3", label: "index types" },
         { value: "3", label: "distance metrics" },
       ],
       tags: ["C++", "HNSW", "KD-Tree", "Ollama", "Embeddings", "REST APIs"],
-      links: [],
+      links: [{ label: "GitHub", url: "https://github.com/Chaitran06/chaitran-vectordb" }],
     },
     {
       id: "cricket",

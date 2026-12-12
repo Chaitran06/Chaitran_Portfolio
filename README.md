@@ -9,7 +9,7 @@ Personal portfolio with two AI features for recruiters:
 
 ## Updating content
 
-Everything on the site **and** everything the AI knows comes from one file: [`src/data/profile.ts`](src/data/profile.ts). Edit it, and both the site and the AI update. Replace `public/V_Sree_Chaitran_Resume.pdf` to update the downloadable resume.
+Everything on the site **and** everything the AI knows comes from one file: [`src/data/profile.ts`](src/data/profile.ts). Edit it, and both the site and the AI update. To update the downloadable resume, hide the phone number first: `python scripts/redact_phone.py <new-resume.pdf> public/V_Sree_Chaitran_Resume.pdf` (needs `pip install pymupdf pillow`). It removes the number from the PDF and draws a frosted-glass panel in its place.
 
 ## Run locally
 
