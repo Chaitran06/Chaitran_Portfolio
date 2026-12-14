@@ -32,7 +32,7 @@ export const profile = {
   designation: "AI/ML Engineer & Researcher",
   affiliation: { degree: "M.Tech, Mathematics & Computing", school: "NIT Delhi", logo: "/logos/nit-delhi.png" },
   intro:
-    "I build deep-learning forecasting models and LLM systems: RAG pipelines, LangGraph agents and MCP tools, evaluated against honest baselines.",
+    "I build deep-learning forecasting models and LLM systems, including RAG pipelines, LangGraph agents and MCP tools, backed by rigorous experimental evaluation.",
   about: [
     "I'm an M.Tech student in Mathematics and Computing at NIT Delhi, with a B.Tech in Computer Science (IoT) from VIT Vellore. My core interest is AI/ML.",
     "My research applies vision transformers to climate science: Swin-Transformer U-Nets that forecast Arctic sea ice 1-6 months ahead, evaluated with leakage-free cross-validation, ablations and significance testing.",

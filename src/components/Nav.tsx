@@ -32,7 +32,7 @@ export default function Nav({ chatOpen, onToggleChat }: { chatOpen: boolean; onT
             Résumé ↗
           </a>
           <button onClick={onToggleChat} aria-pressed={chatOpen} className="btn-primary !min-h-[40px] !px-4 !py-2">
-            {chatOpen ? "Hide Proxy" : "Ask Proxy"}
+            {chatOpen ? "Minimise Proxy" : "Open Proxy"}
           </button>
           <button onClick={() => setOpen(!open)} className="icon-btn lg:hidden" aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

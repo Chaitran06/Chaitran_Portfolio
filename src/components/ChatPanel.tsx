@@ -6,10 +6,10 @@ import ProxyMark, { ProxyWordmark } from "./ProxyMark";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS = [
-  "What is Chaitran's strongest AI/ML project?",
-  "What experience does he have with RAG and LLMs?",
-  "Is he a good fit for an SDE role?",
-  "What's his educational background?",
+  "What does his Arctic sea-ice research show?",
+  "Which LLM systems and agents has he built?",
+  "Walk me through his strongest technical project.",
+  "What professional and leadership experience does he have?",
 ];
 
 const GREETING: Msg = {
@@ -114,7 +114,7 @@ export default function ChatPanel({
           </span>
         </span>
         <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-stone">
-          {open ? "Minimise" : "Open chat"}
+          {open ? "Minimise" : "Open"}
           <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         </span>
       </button>
@@ -125,7 +125,11 @@ export default function ChatPanel({
       >
         <div className="min-h-0 overflow-hidden">
           {/* On desktop the chat sizes itself to the window so the input is always visible without scrolling. */}
-          <div className="flex h-[440px] flex-col lg:h-[clamp(240px,calc(100dvh_-_min(3rem,4vh)_-_9.5rem),480px)]">
+          <div
+            className={`flex flex-col ${
+              messages.length > 1 ? "h-[440px] lg:h-[clamp(240px,calc(100dvh_-_min(3rem,4vh)_-_9.5rem),480px)]" : ""
+            }`}
+          >
             <div ref={scrollRef} className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
               {messages.map((m, i) =>
                 m.role === "user" ? (
