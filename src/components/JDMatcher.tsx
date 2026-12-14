@@ -53,66 +53,101 @@ export default function JDMatcher() {
     }
   };
 
+  const tooShort = jd.trim().length < 80;
+
   return (
-    <Section
-      id="match"
-      index="04 / For recruiters"
-      title="Does Chaitran fit your role?"
-      subtitle="Paste a job description. The AI compares it against my full profile and returns a weighted fit score, the matching and missing skills, and questions worth asking in an interview."
-    >
-      <Reveal>
-        <div className="card p-5 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="jd" className="text-sm font-medium text-zinc-200">
-              Job description
-            </label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setJd(SAMPLE_JD)}
-                className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300"
-              >
-                <ClipboardPaste className="h-3.5 w-3.5" /> Try a sample JD
-              </button>
-              {(jd || result) && (
+    <Section id="match" index="04 / For recruiters" title="Does Chaitran fit your role?">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left: what the tool does, how it scores, and what happens to the text. */}
+        <Reveal className="lg:col-span-4">
+          <p className="text-[16px] leading-relaxed text-ink">
+            Paste a job description and get an AI-assisted fit assessment: a weighted score, matching and missing
+            skills, and questions worth asking in an interview.
+          </p>
+
+          <h3 className="meta mt-7">How it's scored</h3>
+          <dl className="mt-2 border-t border-ink">
+            {CRITERIA.map((c) => (
+              <div key={c.key} className="flex items-baseline justify-between border-b border-rule py-2 text-[13.5px]">
+                <dt className="text-ink">{c.label}</dt>
+                <dd className="font-mono text-[12px] text-stone">{Math.round(c.weight * 100)}%</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-[12.5px] leading-relaxed text-stone">
+            The model scores each criterion from the profile on this site; the overall score is their weighted sum,
+            computed in code.
+          </p>
+
+          <p className="mt-6 border-l-2 border-rule pl-3 text-[12.5px] leading-relaxed text-stone">
+            <span className="font-semibold text-ink">Privacy.</span> This site doesn't save the job description. It's
+            sent to an AI provider (Groq) only to generate the assessment.
+          </p>
+        </Reveal>
+
+        {/* Right: the matcher itself. */}
+        <Reveal delay={80} className="lg:col-span-8">
+          <div className="card p-5 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="jd" className="text-sm font-semibold text-ink">
+                Job description
+              </label>
+              <div className="flex items-center gap-4">
                 <button
                   onClick={() => {
-                    setJd("");
-                    setResult(null);
+                    setJd(SAMPLE_JD);
                     setError(null);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300"
+                  className="inline-flex items-center gap-1.5 border-b border-ink/40 text-xs font-semibold text-ink transition-colors hover:border-forest hover:text-forest"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" /> Clear
+                  <ClipboardPaste className="h-3.5 w-3.5" /> Try a sample JD
                 </button>
-              )}
+                {(jd || result) && (
+                  <button
+                    onClick={() => {
+                      setJd("");
+                      setResult(null);
+                      setError(null);
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs text-stone hover:text-ink"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Clear
+                  </button>
+                )}
+              </div>
             </div>
+            <textarea
+              id="jd"
+              value={jd}
+              onChange={(e) => setJd(e.target.value)}
+              maxLength={12000}
+              rows={7}
+              aria-describedby="jd-help"
+              placeholder="Paste the role title, responsibilities and requirements here…"
+              className="thin-scroll block max-h-[22rem] min-h-[9rem] w-full resize-y border border-rule bg-paper p-3.5 font-mono text-[12.5px] leading-relaxed text-ink placeholder:text-stone/70 focus:border-ink focus:outline-none"
+            />
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <p id="jd-help" className="text-xs text-stone">
+                {tooShort && jd.length > 0
+                  ? "Add a few more lines (at least 80 characters)."
+                  : `${jd.length.toLocaleString()} / 12,000 characters`}
+              </p>
+              <button onClick={analyze} disabled={loading || tooShort} aria-busy={loading} className="btn-primary min-w-[10.5rem] px-6">
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Target className="h-4 w-4" />}
+                {loading ? "Analysing…" : "Analyse fit"}
+              </button>
+            </div>
+            {error && (
+              <p
+                role="alert"
+                className="mt-3 flex items-center gap-2 border border-terra/40 bg-terra/5 px-3 py-2 text-sm text-terra"
+              >
+                <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
+              </p>
+            )}
           </div>
-          <textarea
-            id="jd"
-            value={jd}
-            onChange={(e) => setJd(e.target.value)}
-            maxLength={12000}
-            rows={9}
-            placeholder="Paste the role title, responsibilities and requirements here…"
-            className="w-full resize-y rounded-lg border border-zinc-800 bg-zinc-950/70 p-4 font-mono text-[13px] leading-relaxed text-zinc-200 placeholder:text-zinc-600 focus:border-ink focus:outline-none"
-          />
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs text-zinc-500">{jd.length.toLocaleString()} / 12,000 characters · nothing is stored</p>
-            <button onClick={analyze} disabled={loading || jd.trim().length < 80} className="btn-primary">
-              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Target className="h-4 w-4" />}
-              {loading ? "Analysing…" : "Analyse fit"}
-            </button>
-          </div>
-          {error && (
-            <p
-              role="alert"
-              className="mt-3 flex items-center gap-2 border border-terra/40 bg-terra/5 px-3 py-2 text-sm text-terra"
-            >
-              <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
-            </p>
-          )}
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
 
       {loading && <ResultSkeleton />}
       {result && <MatchReport result={result} />}
@@ -142,7 +177,7 @@ function ScoreRing({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="font-display text-5xl text-ink">{score}</span>
-        <span className="text-xs text-zinc-500">/ 100</span>
+        <span className="text-xs text-stone">/ 100</span>
       </div>
     </div>
   );
@@ -164,7 +199,7 @@ function MatchReport({ result: r }: { result: MatchResult }) {
           <span className={`border px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] ${VERDICT_STYLE[r.verdict]}`}>{r.verdict}</span>
         </div>
         <div>
-          <p className="font-mono text-xs text-zinc-500">Fit for</p>
+          <p className="font-mono text-xs uppercase tracking-[0.06em] text-stone">AI-assisted fit estimate · Fit for</p>
           <h3 className="font-display text-[2rem] leading-tight text-ink">{r.roleTitle}</h3>
           <p className="mt-3 leading-relaxed text-zinc-400">{r.summary}</p>
           <div className="mt-6 space-y-4">
@@ -247,8 +282,8 @@ function MatchReport({ result: r }: { result: MatchResult }) {
         </a>
       </div>
       <p className="text-xs text-stone">
-        AI-generated assessment, based only on the public profile on this site. Overall score = weighted sum of the four criteria.
-        Please verify in an interview.
+        This is an AI-assisted estimate based only on the public profile on this site, not a hiring decision. The overall
+        score is the weighted sum of the four criteria. Please verify fit in an interview.
       </p>
     </div>
   );
@@ -281,7 +316,7 @@ function Bullets({ items }: { items: string[] }) {
 
 function ResultSkeleton() {
   return (
-    <div className="card mt-6 animate-pulse p-8" aria-hidden="true">
+    <div className="card mt-6 animate-pulse p-8" role="status" aria-label="Analysing the job description">
       <div className="flex gap-8">
         <div className="h-36 w-36 rounded-full bg-zinc-800/80" />
         <div className="flex-1 space-y-4">
@@ -294,7 +329,7 @@ function ResultSkeleton() {
         </div>
       </div>
       <p className="mt-6 text-center text-xs text-zinc-500">
-        Reading the JD and comparing it with the profile, this takes a few seconds…
+        Reading the job description and comparing it with the profile. This takes a few seconds…
       </p>
     </div>
   );

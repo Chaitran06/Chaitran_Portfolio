@@ -7,6 +7,15 @@ import Section from "./Section";
 
 const FILTERS: ("All" | ProjectCategory)[] = ["All", "Research", "GenAI", "Deep Learning", "Full-stack"];
 
+// Strongest work, chosen from the project details: measured research results (Arctic sea ice),
+// a systems build from scratch (C++ vector database) and a tested, failure-tolerant LangGraph agent.
+const FEATURED = new Set(["arctic", "vectordb", "restaurant-agent"]);
+
+const countFor = (f: (typeof FILTERS)[number]) =>
+  f === "All" ? profile.projects.length : profile.projects.filter((p) => p.category === f).length;
+// Categories with no projects are hidden automatically.
+const TABS = FILTERS.filter((f) => countFor(f) > 0);
+
 type Opened = { project: Project; dx: number; dy: number };
 
 export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) {
@@ -32,7 +41,7 @@ export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) 
       subtitle="Each folder is one project. Open it for the problem, what I built, the results and the source."
     >
       <div className="mb-6 flex flex-wrap gap-x-7 gap-y-2 border-b border-rule" role="tablist" aria-label="Filter projects">
-        {FILTERS.map((f) => (
+        {TABS.map((f) => (
           <button
             key={f}
             role="tab"
@@ -44,22 +53,27 @@ export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) 
           >
             {f}
             <span className="ml-1.5 font-mono text-[11px] font-normal text-stone">
-              {f === "All" ? profile.projects.length : profile.projects.filter((p) => p.category === f).length}
+              {countFor(f)}
             </span>
           </button>
         ))}
       </div>
 
-      <div className="border border-rule bg-sage/50 px-4 py-8 sm:px-8 sm:py-10">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 lg:grid-cols-7">
+      <div className="border border-rule bg-sage/50 px-3 py-6 sm:px-6 sm:py-7">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-4 min-[480px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {visible.map((p, i) => (
             <Reveal key={`${filter}-${p.id}`} delay={i * 70} variant="zoom">
-              <FolderIcon project={p} active={opened?.project.id === p.id} onOpen={open} />
+              <FolderIcon project={p} featured={FEATURED.has(p.id)} active={opened?.project.id === p.id} onOpen={open} />
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-stone">
-          {visible.length} {visible.length === 1 ? "item" : "items"} · click a folder to open it
+        <p className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-mono text-[11px] uppercase tracking-[0.08em] text-stone">
+          <span>
+            {visible.length} {visible.length === 1 ? "item" : "items"} · open a folder to view the project
+          </span>
+          <span className="inline-flex items-center gap-1.5" aria-hidden="true">
+            <span className="h-2 w-2 bg-terra" /> Featured
+          </span>
         </p>
       </div>
 
@@ -82,20 +96,34 @@ export default function Projects({ onAskAI }: { onAskAI: (q: string) => void }) 
 
 function FolderIcon({
   project: p,
+  featured,
   active,
   onOpen,
 }: {
   project: Project;
+  featured: boolean;
   active: boolean;
   onOpen: (p: Project, el: HTMLElement) => void;
 }) {
   return (
     <button
       onClick={(e) => onOpen(p, e.currentTarget)}
-      className="group flex w-full flex-col items-center gap-2 rounded-xl p-2 focus:outline-none"
-      aria-label={`Open ${p.folderName} project`}
+      aria-haspopup="dialog"
+      aria-label={`Open ${p.folderName} project (${p.category}${featured ? ", featured" : ""})`}
+      className={`group flex w-full touch-manipulation flex-col items-center gap-1.5 rounded-xl p-2 transition-colors duration-200 hover:bg-paper/60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink ${
+        active ? "bg-paper/80" : ""
+      }`}
     >
-      <FolderSvg className="h-20 w-24 drop-shadow-[0_6px_10px_rgba(32,35,31,0.16)] transition duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_12px_16px_rgba(32,35,31,0.22)] group-focus-visible:-translate-y-1.5" />
+      <span className="relative">
+        <FolderSvg className="h-20 w-24 drop-shadow-[0_6px_10px_rgba(32,35,31,0.16)] transition duration-300 group-hover:-translate-y-1.5 group-hover:scale-105 group-hover:drop-shadow-[0_12px_16px_rgba(32,35,31,0.22)] group-focus-visible:-translate-y-1.5" />
+        {featured && (
+          <span
+            className="absolute -right-0.5 top-1 h-2.5 w-2.5 border border-paper bg-terra transition duration-300 group-hover:-translate-y-1.5"
+            title="Featured project"
+            aria-hidden="true"
+          />
+        )}
+      </span>
       <span
         className={`max-w-[9rem] rounded-md px-1.5 py-0.5 text-center text-[13px] font-medium leading-snug transition ${
           active
@@ -105,6 +133,7 @@ function FolderIcon({
       >
         {p.folderName}
       </span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-stone">{p.category}</span>
     </button>
   );
 }

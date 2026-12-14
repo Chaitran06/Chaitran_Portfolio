@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { Bot, ChevronDown, Loader2, Send, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Loader2, Send } from "lucide-react";
+import ProxyMark, { ProxyWordmark } from "./ProxyMark";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -13,7 +14,7 @@ const SUGGESTIONS = [
 
 const GREETING: Msg = {
   role: "assistant",
-  content: "Hi! I'm **Proxy**, Chaitran's AI assistant. Ask me anything about his projects, research, skills or education.",
+  content: "Hi, I'm Proxy. Ask me about Chaitran's projects, research, skills or education.",
 };
 
 export default function ChatPanel({
@@ -45,7 +46,7 @@ export default function ChatPanel({
     wasOpen.current = open;
   }, [open]);
 
-  // Questions sent from elsewhere on the page ("Ask AI" on a project card).
+  // Questions sent from elsewhere on the page ("Ask Proxy" on a project window).
   const handledSeed = useRef<string | null>(null);
   useEffect(() => {
     if (!seed) {
@@ -101,23 +102,20 @@ export default function ChatPanel({
         onClick={onToggle}
         aria-expanded={open}
         aria-controls="chat-body"
-        className="flex w-full items-center justify-between gap-3 border-b border-rule px-4 py-3 text-left transition-colors duration-200 hover:bg-sage/40"
+        className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors duration-200 hover:bg-sage/40 ${
+          open ? "border-b border-rule" : ""
+        }`}
       >
         <span className="flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center bg-sage text-forest">
-            <Bot className="h-5 w-5" />
-            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#fbfaf6] bg-forest" />
-          </span>
-          <span>
-            <span className="block text-sm font-semibold text-white">Proxy</span>
-            <span className="block text-xs text-zinc-500">
-              {open ? "Ask me anything about Chaitran" : "Chaitran's AI assistant. Click to chat"}
-            </span>
+          <ProxyMark className="h-7 w-7 shrink-0" />
+          <span className="flex flex-col">
+            <ProxyWordmark className="text-[22px] text-ink" />
+            <span className="mt-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-stone">Beyond the résumé.</span>
           </span>
         </span>
-        <span className="flex items-center gap-1.5 text-xs text-zinc-500">
-          {open ? "Hide" : "Open"}
-          <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        <span className="flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.06em] text-stone">
+          {open ? "Minimise" : "Open chat"}
+          <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
         </span>
       </button>
 
@@ -127,24 +125,21 @@ export default function ChatPanel({
       >
         <div className="min-h-0 overflow-hidden">
           {/* On desktop the chat sizes itself to the window so the input is always visible without scrolling. */}
-          <div className="flex h-[440px] flex-col lg:h-[clamp(300px,calc(100dvh_-_14rem),520px)]">
-            <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
+          <div className="flex h-[440px] flex-col lg:h-[clamp(240px,calc(100dvh_-_min(3rem,4vh)_-_9.5rem),480px)]">
+            <div ref={scrollRef} className="thin-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4" aria-live="polite">
               {messages.map((m, i) =>
                 m.role === "user" ? (
-                  <div key={i} className="ml-10 rounded-xl rounded-br-sm bg-accent px-3.5 py-2.5 text-sm text-on-accent">
+                  <div key={i} className="ml-10 bg-ink px-3.5 py-2.5 text-sm text-paper">
                     {m.content}
                   </div>
                 ) : (
-                  <div
-                    key={i}
-                    className="mr-6 rounded-xl rounded-bl-sm border border-zinc-800 bg-zinc-900/70 px-3.5 py-2.5 text-sm leading-relaxed text-zinc-300"
-                  >
+                  <div key={i} className="mr-4 text-sm leading-relaxed text-ink">
                     {m.content ? (
                       <div className="prose-chat">
                         <ReactMarkdown>{m.content}</ReactMarkdown>
                       </div>
                     ) : (
-                      <span className="flex items-center gap-2 text-zinc-500">
+                      <span className="flex items-center gap-2 text-stone">
                         <Loader2 className="h-4 w-4 animate-spin" /> Thinking…
                       </span>
                     )}
@@ -152,19 +147,21 @@ export default function ChatPanel({
                 ),
               )}
               {messages.length === 1 && (
-                <div className="space-y-2 pt-1">
-                  <p className="flex items-center gap-1.5 text-xs text-zinc-500">
-                    <Sparkles className="h-3.5 w-3.5" /> Try asking
-                  </p>
-                  {SUGGESTIONS.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => send(s)}
-                      className="block w-full rounded-lg border border-zinc-800 px-3 py-2 text-left text-sm text-zinc-300 transition hover:border-ink hover:bg-sage/40"
-                    >
-                      {s}
-                    </button>
-                  ))}
+                <div>
+                  <p className="label mb-1">Try asking</p>
+                  <ul>
+                    {SUGGESTIONS.map((s) => (
+                      <li key={s} className="border-b border-rule last:border-0">
+                        <button
+                          onClick={() => send(s)}
+                          className="group flex w-full items-center justify-between gap-3 py-2 text-left text-[13px] text-ink transition-colors duration-200 hover:text-forest"
+                        >
+                          {s}
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-stone transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </div>
@@ -174,26 +171,32 @@ export default function ChatPanel({
                 e.preventDefault();
                 send(input);
               }}
-              className="flex items-end gap-2 border-t border-zinc-800 p-3"
+              className="border-t border-rule px-3 pb-2 pt-3"
             >
-              <textarea
-                ref={inputRef}
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    send(input);
-                  }
-                }}
-                rows={1}
-                maxLength={1500}
-                placeholder="Ask anything about Chaitran…"
-                className="max-h-32 flex-1 resize-none rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-ink focus:outline-none"
-              />
-              <button type="submit" disabled={busy || !input.trim()} className="btn-primary !h-10 !w-10 !p-0" aria-label="Send">
-                {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-              </button>
+              <div className="flex items-end gap-2">
+                <textarea
+                  ref={inputRef}
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      send(input);
+                    }
+                  }}
+                  rows={1}
+                  maxLength={1500}
+                  aria-label="Ask Proxy a question"
+                  placeholder="Ask anything about Chaitran…"
+                  className="thin-scroll max-h-32 flex-1 resize-none border border-rule bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-stone/70 focus:border-ink focus:outline-none"
+                />
+                <button type="submit" disabled={busy || !input.trim()} className="btn-primary !h-10 !min-h-0 !w-10 !p-0" aria-label="Send">
+                  {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                </button>
+              </div>
+              <p className="mt-2 text-[11px] leading-snug text-stone">
+                AI assistant grounded in Chaitran's professional profile. It can make mistakes.
+              </p>
             </form>
           </div>
         </div>

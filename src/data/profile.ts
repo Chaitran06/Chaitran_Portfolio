@@ -28,9 +28,11 @@ export const profile = {
   github: "https://github.com/Chaitran06",
   linkedin: "https://www.linkedin.com/in/vanagarouthu-sreechaitran-b0152525a/",
   resumeUrl: "/V_Sree_Chaitran_Resume.pdf",
-  openTo: "AI/ML, Machine Learning, Data Science, GenAI and Software Development (SDE) roles (internships and full-time)",
+  openTo: "AI/ML, GenAI, Data Science and Software Engineering (SDE) roles, internships and full-time",
+  designation: "AI/ML Engineer & Researcher",
+  affiliation: { degree: "M.Tech, Mathematics & Computing", school: "NIT Delhi", logo: "/logos/nit-delhi.png" },
   intro:
-    "M.Tech student in Mathematics and Computing at NIT Delhi. I build deep-learning forecasting models and LLM systems: RAG pipelines, LangGraph agents and MCP tools, evaluated against honest baselines.",
+    "I build deep-learning forecasting models and LLM systems: RAG pipelines, LangGraph agents and MCP tools, evaluated against honest baselines.",
   about: [
     "I'm an M.Tech student in Mathematics and Computing at NIT Delhi, with a B.Tech in Computer Science (IoT) from VIT Vellore. My core interest is AI/ML.",
     "My research applies vision transformers to climate science: Swin-Transformer U-Nets that forecast Arctic sea ice 1-6 months ahead, evaluated with leakage-free cross-validation, ablations and significance testing.",
@@ -49,6 +51,7 @@ export const profile = {
   education: [
     {
       school: "National Institute of Technology (NIT) Delhi",
+      logo: "/logos/nit-delhi.png",
       degree: "M.Tech, Mathematics and Computing",
       period: "Aug 2025 – May 2027 (expected)",
       grade: "CGPA 7.25/10",
@@ -56,6 +59,7 @@ export const profile = {
     },
     {
       school: "Vellore Institute of Technology (VIT), Vellore",
+      logo: "/logos/vit.png",
       degree: "B.Tech, Computer Science and Engineering with IoT",
       period: "Sep 2020 – May 2024",
       grade: "CGPA 7.86/10",
@@ -73,6 +77,15 @@ export const profile = {
   ],
   experience: [
     {
+      role: "M.Tech Student Head, Training & Placement Cell (TnP)",
+      org: "NIT Delhi",
+      period: "Jan 2026 – Present",
+      points: [
+        "Lead the M.Tech student side of campus placements at NIT Delhi.",
+        "Spearheaded outreach to 200+ HRs and hiring managers via LinkedIn, cold email and calls, converting 15% into first-time recruiters for CSE and ECE/EE roles and expanding opportunities for 300+ students.",
+      ],
+    },
+    {
       role: "Artificial Intelligence Intern · Computer Vision & Recommender Systems",
       org: "Smart Bridge",
       period: "May 2023 – Jul 2023",
@@ -80,15 +93,6 @@ export const profile = {
         "Co-developed, in a 4-member team, an end-to-end AI application that recommends movies from a user's live facial emotion, combining computer vision, web scraping and a Flask web app.",
         "Built a real-time emotion recognition pipeline using OpenCV face detection and a pre-trained DeepFace (TensorFlow) model, classifying 7 emotions over a 5-second webcam stream via frame-level majority voting.",
         "Engineered the recommendation layer by mapping emotions to genres and scraping live IMDb listings with BeautifulSoup, serving the top 10 movies with ratings and posters through Flask routes.",
-      ],
-    },
-    {
-      role: "M.Tech Student Head, Training & Placement (TnP)",
-      org: "NIT Delhi",
-      period: "Jan 2026 – May 2027",
-      points: [
-        "Lead the M.Tech student side of campus placements at NIT Delhi.",
-        "Spearheaded outreach to 200+ HRs and hiring managers via LinkedIn, cold email and calls, converting 15% into first-time recruiters for CSE and ECE/EE roles and expanding opportunities for 300+ students.",
       ],
     },
     {
@@ -278,15 +282,6 @@ export const profile = {
       tags: ["ARIMA/SARIMA", "LSTM", "1D CNN", "scikit-learn", "statsmodels", "xarray", "NetCDF"],
       links: [{ label: "GitHub", url: "https://github.com/Chaitran06/climate-forecasting-computation-simulation-lab" }],
     },
-  ] as Project[],
-  publications: [
-    {
-      title: "Lane Prediction Optimization and Secure Traffic Management Using VANET",
-      venue: "Harvest: An International Multidisciplinary and Multilingual Research Journal, Vol. III, Issue III",
-      year: "Jul–Sep 2023",
-      authors: "Ashok Reddy Kurapati, V Sree Chaitran, Kakumanu LV Surya Anil, Vaibhav Uddavolu, Dr. B. Kalaavathi",
-      url: "https://www.harvestjournal.org/archives-view-abstract.aspx?Id=237",
-    },
     {
       id: "vehicle-rag",
       folderName: "Vehicle Spec RAG",
@@ -330,24 +325,33 @@ export const profile = {
       tags: ["FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript", "TanStack Query", "pytest"],
       links: [{ label: "GitHub", url: "https://github.com/Chaitran06/Newtonite" }],
     },
+  ] as Project[],
+  publications: [
+    {
+      title: "Lane Prediction Optimization and Secure Traffic Management Using VANET",
+      venue: "Harvest: An International Multidisciplinary and Multilingual Research Journal, Vol. III, Issue III",
+      year: "Jul–Sep 2023",
+      authors: "Ashok Reddy Kurapati, V Sree Chaitran, Kakumanu LV Surya Anil, Vaibhav Uddavolu, Dr. B. Kalaavathi",
+      url: "https://www.harvestjournal.org/archives-view-abstract.aspx?Id=237",
+    },
   ],
   skills: [
-    { group: "Languages & CS", items: ["Python", "C++", "SQL / MySQL", "JavaScript", "MATLAB", "Data Structures & Algorithms", "OOP", "System Design"] },
+    { group: "Languages & CS", core: ["Python", "C++", "SQL / MySQL"], items: ["Python", "C++", "SQL / MySQL", "JavaScript", "MATLAB", "Data Structures & Algorithms", "OOP", "System Design"] },
     {
-      group: "ML & Deep Learning",
+      group: "ML & Deep Learning", core: ["TensorFlow / Keras", "Swin Transformer", "U-Net", "CNN", "LSTM / RNN"],
       items: ["TensorFlow / Keras", "scikit-learn", "statsmodels", "Swin Transformer", "U-Net", "CNN", "LSTM / RNN", "YOLO", "Transfer learning", "Supervised learning (classification, regression)", "Time-series forecasting", "Computer vision", "NLP"],
     },
     {
-      group: "LLMs & GenAI",
+      group: "LLMs & GenAI", core: ["LangGraph", "LangChain", "RAG", "MCP", "Multi-agent systems"],
       items: ["LangGraph", "LangChain", "Multi-agent systems", "MCP", "Agents & tool calling", "Prompt engineering", "RAG", "RAG evaluation", "Vector databases (Qdrant, HNSW)", "Embeddings", "Structured outputs", "Ollama", "Whisper", "Groq / OpenAI-style APIs"],
     },
-    { group: "Data & Scientific", items: ["NumPy", "Pandas", "xarray", "SciPy", "NetCDF", "Matplotlib", "Seaborn", "ERA5 reanalysis", "Significance testing"] },
-    { group: "Backend & Web", items: ["FastAPI", "Flask", "REST APIs", "Pydantic"] },
-    { group: "Tools & Cloud", items: ["Git", "Google Cloud Platform", "Vercel", "Kaggle GPUs", "Jupyter", "Anaconda", "VS Code"] },
+    { group: "Data & Scientific", core: ["NumPy", "Pandas", "xarray"], items: ["NumPy", "Pandas", "xarray", "SciPy", "NetCDF", "Matplotlib", "Seaborn", "ERA5 reanalysis", "Significance testing"] },
+    { group: "Backend & Web", core: ["FastAPI", "Flask"], items: ["FastAPI", "Flask", "REST APIs", "Pydantic"] },
+    { group: "Tools & Cloud", core: ["Git", "Google Cloud Platform"], items: ["Git", "Google Cloud Platform", "Vercel", "Kaggle GPUs", "Jupyter", "Anaconda", "VS Code"] },
   ],
   achievements: [
     "Ranked 6,160 out of 1,43,265 candidates in TS EAMCET (May 2020).",
-    "M.Tech Student Head, Training & Placement, NIT Delhi: converted 15% of 200+ contacted HRs into first-time recruiters, for 300+ students.",
+    "M.Tech Student Head, Training & Placement Cell, NIT Delhi: converted 15% of 200+ contacted HRs into first-time recruiters, for 300+ students.",
     "Regular DSA practice in C++ on LeetCode and GeeksforGeeks (public GitHub repo).",
   ],
 };
