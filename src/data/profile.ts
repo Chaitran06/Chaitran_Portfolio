@@ -54,8 +54,8 @@ export const profile = {
       logo: "/logos/nit-delhi.png",
       degree: "M.Tech, Mathematics and Computing",
       period: "Aug 2025 – May 2027 (expected)",
-      grade: "CGPA 7.25/10",
-      notes: "",
+      grade: "CGPA 7.78/10",
+      notes: "3rd-semester SGPA 8.85/10.",
     },
     {
       school: "Vellore Institute of Technology (VIT), Vellore",
